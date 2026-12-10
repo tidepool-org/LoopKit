@@ -52,7 +52,7 @@ public struct BasalRateScheduleEditor: View {
         }
 
         self.guardrail = Guardrail.basalRate(supportedBasalRates: supportedBasalRates)
-        self.maximumScheduleEntryCount = maximumScheduleEntryCount
+        self.maximumScheduleEntryCount = min(maximumScheduleEntryCount, ScheduleEditorLimit.maximumEntryCount)
         self.syncBasalRateSchedule = syncBasalRateSchedule
         self.save = save
         self.mode = mode
