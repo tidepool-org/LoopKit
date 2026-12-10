@@ -84,7 +84,7 @@ public class TherapySettingsViewModel {
 extension TherapySettingsViewModel {
 
     public var maximumBasalScheduleEntryCount: Int? {
-        pumpSupportedIncrements()?.maximumBasalScheduleEntryCount
+        pumpSupportedIncrements().map { min($0.maximumBasalScheduleEntryCount, ScheduleEditorLimit.maximumEntryCount) }
     }
 
     public func pumpSupportedIncrements() -> PumpSupportedIncrements? {
