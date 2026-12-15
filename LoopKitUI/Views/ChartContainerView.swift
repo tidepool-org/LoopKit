@@ -14,6 +14,22 @@ public class ChartContainerView: UIView {
     /// Lower it for compact charts that legitimately render in a short container.
     public var minimumChartHeight: CGFloat = 50
 
+    override public init(frame: CGRect) {
+        super.init(frame: frame)
+        redrawChartOnAppearanceChange()
+    }
+
+    public required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        redrawChartOnAppearanceChange()
+    }
+
+    private func redrawChartOnAppearanceChange() {
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: ChartContainerView, _: UITraitCollection) in
+            view.chartView?.setNeedsDisplayInHierarchy()
+        }
+    }
+
     override public func layoutSubviews() {
         super.layoutSubviews()
 
@@ -50,4 +66,11 @@ public class ChartContainerView: UIView {
         }
     }
 
+}
+
+fileprivate extension UIView {
+    func setNeedsDisplayInHierarchy() {
+        setNeedsDisplay()
+        subviews.forEach { $0.setNeedsDisplayInHierarchy() }
+    }
 }

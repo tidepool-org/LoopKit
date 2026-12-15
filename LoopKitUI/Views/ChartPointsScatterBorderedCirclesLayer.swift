@@ -67,9 +67,9 @@ class ChartPointsScatterBorderedCirclesLayer<T: ChartPoint>: ChartPointsScatterC
         
         let screenLoc = modelLocToScreenLoc(x: chartPointModel.chartPoint.x.scalar, y: chartPointModel.chartPoint.y.scalar)
         
-        context.setFillColor(itemFillColor.cgColor)
+        context.setFillColor(itemFillColor.resolvedColor(with: view.traitCollection).cgColor)
         context.fillEllipse(in: CGRect(x: screenLoc.x - w / 2, y: screenLoc.y - h / 2, width: w, height: h))
-        context.setStrokeColor(itemBorderColor.cgColor)
+        context.setStrokeColor(itemBorderColor.resolvedColor(with: view.traitCollection).cgColor)
         context.setLineWidth(1.2)
         context.strokeEllipse(in: CGRect(x: screenLoc.x - w / 2, y: screenLoc.y - h / 2, width: w, height: h))
     }
