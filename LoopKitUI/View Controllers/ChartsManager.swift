@@ -66,13 +66,7 @@ open class ChartsManager {
 
     // MARK: - UITraitEnvironment
 
-    public var traitCollection: UITraitCollection {
-        didSet {
-            if traitCollection.userInterfaceStyle != oldValue.userInterfaceStyle {
-                chartsCache.replaceAllElements(with: nil)
-            }
-        }
-    }
+    public var traitCollection: UITraitCollection
 
     public func didReceiveMemoryWarning() {
 
