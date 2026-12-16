@@ -24,7 +24,7 @@ class ManualBolusDoseChartLayer<T: ChartPoint>: ChartPointsScatterLayer<T> {
         
         let screenLoc = modelLocToScreenLoc(x: chartPointModel.chartPoint.x.scalar, y: chartPointModel.chartPoint.y.scalar)
         
-        if let image = UIImage(named: "dose-chart-bolus-icon", in: .main, with: nil)?.cgImage {
+        if let image = UIImage(named: "dose-chart-bolus-icon", in: .main, compatibleWith: view.traitCollection)?.cgImage {
             let rect = CGRect(x: screenLoc.x - w / 2, y: screenLoc.y - h / 2, width: w, height: h)
             context.saveGState()
             context.translateBy(x: rect.origin.x, y: rect.origin.y)
